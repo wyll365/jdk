@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM registry.cn-hangzhou.aliyuncs.com/hiapi/ubuntu:22.04
 MAINTAINER AdinZ-adinz@adinz.com
 LABEL author=AdinZ
 LABEL email=adinz@adinz.com
