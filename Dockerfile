@@ -6,26 +6,27 @@ LABEL maintainer="AdinZ  adinz@adinz.com"
 ENV LANG="C.UTF-8"
 ENV TZ="Asia/Shanghai"
 
-ENV JAVA_VERSION="21.0.11"
+ENV JAVA_VERSION="21"
 
 RUN rm -rf /etc/apt/sources.list
-RUN echo   "deb http://mirrors.aliyun.com/ubuntu/ jammy main restricted universe multiverse" > /etc/apt/sources.list && \
-                                                        echo   "deb http://mirrors.aliyun.com/ubuntu/ jammy-security main restricted universe multiverse" >> /etc/apt/sources.list && \
-                                                        echo   "deb http://mirrors.aliyun.com/ubuntu/ jammy-updates main restricted universe multiverse" >> /etc/apt/sources.list && \
-                                                        echo   "deb http://mirrors.aliyun.com/ubuntu/ jammy-proposed main restricted universe multiverse" >> /etc/apt/sources.list && \
-                                                        echo   "deb http://mirrors.aliyun.com/ubuntu/ jammy-backports main restricted universe multiverse " >> /etc/apt/sources.list  && \
-                                                        apt-get update && \
-                                                        apt-get install -y --no-install-recommends libssl3 libstdc++6 libcurl4 libzip4 && \
-                                                        rm -rf /var/lib/apt/lists/* \
+RUN echo "deb http://mirrors.aliyun.com/ubuntu/ jammy main restricted universe multiverse" > /etc/apt/sources.list && \
+    echo "deb http://mirrors.aliyun.com/ubuntu/ jammy-security main restricted universe multiverse" >> /etc/apt/sources.list && \
+    echo "deb http://mirrors.aliyun.com/ubuntu/ jammy-updates main restricted universe multiverse" >> /etc/apt/sources.list && \
+    echo "deb http://mirrors.aliyun.com/ubuntu/ jammy-proposed main restricted universe multiverse" >> /etc/apt/sources.list && \
+    echo "deb http://mirrors.aliyun.com/ubuntu/ jammy-backports main restricted universe multiverse" >> /etc/apt/sources.list && \
+    apt-get update && \
+    apt-get install -y --no-install-recommends libssl3 libstdc++6 libcurl4 libzip4 && \
+    rm -rf /var/lib/apt/lists/*
 
 RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
 RUN cd /home/ && \
-  apt-get update && \
-  apt-get install -y wget && \
-  wget https://all-style.oss-cn-hangzhou.aliyuncs.com/jdk/jdk-21_linux-x64_bin.tar.gz && \
-  tar -zxvf jdk-21_linux-x64_bin.tar.gz -C  /usr/local/ && \
-  rm -rf jdk-21_linux-x64_bin.tar.gz
+    apt-get update && \
+    apt-get install -y wget && \
+    wget https://all-style.oss-cn-hangzhou.aliyuncs.com/jdk/jdk-21_linux-x64_bin.tar.gz && \
+    tar -zxvf jdk-21_linux-x64_bin.tar.gz -C /usr/local/ && \
+    rm -rf jdk-21_linux-x64_bin.tar.gz && \
+    mv /usr/local/jdk-21* /usr/local/jdk21
 
-ENV JAVA_HOME="/usr/local/jdk-${JAVA_VERSION}"
-ENV PATH="${PATH}:${JAVA_HOME}/bin"
+ENV JAVA_HOME="/usr/local/jdk21"
+ENV PATH="${JAVA_HOME}/bin:${PATH}"
